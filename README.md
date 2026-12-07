@@ -25,6 +25,7 @@
 - [部署](#部署)
 - [安全設計](#安全設計)
 - [測試](#測試)
+- [重建與驗證](#重建與驗證)
 - [自動化](#自動化)
 - [文件與圖表](#文件與圖表)
 - [團隊](#團隊)
@@ -89,7 +90,7 @@ flowchart LR
 
 | 元件 | 技術與版本 | 目錄 |
 | --- | --- | --- |
-| 行動 App | Flutter 3.47（Dart ^3.10.7），版本 1.0.3+24；iOS 15.5+、Android 7.0（API 24）+、macOS 10.15+ | [`savemybook_app`](savemybook_app) |
+| 行動 App | Flutter 3.47（Dart ^3.10.7），版本 1.0.3+25；iOS 15.5+、Android 7.0（API 24）+、macOS 10.15+ | [`savemybook_app`](savemybook_app) |
 | 後端 API | Node.js、Express 5.2、Socket.IO 4.8、Prisma 7.6、SimpleWebAuthn 14 | [`savemybook_api`](savemybook_api) |
 | 資料庫 | MariaDB／MySQL，約 80 個資料模型 | [`savemybook_api/prisma`](savemybook_api/prisma) |
 | 書櫃韌體 | ESP32-S3（N16R8）、ESP-IDF 6.1、PlatformIO espressif32 7.1.3 | [`savemybook_firmware`](savemybook_firmware) |
@@ -426,6 +427,97 @@ API 與 App 的版本需一同上線。介紹網站將 `dist/` 上傳至主機�
 | 書櫃韌體 | `bash tools/devtest/run.sh` | 原始協定程式碼在電腦上以真實時間執行，含一般流程、重新開機、離線、門磁四種情境 |
 | 書櫃硬體 | `hwtest` 環境 | 實機逐項測試繼電器、門磁與螢幕 |
 | 介紹網站 | `npm run check`、`npm run perf` | 逐格截圖與捲動效能 |
+
+## 重建與驗證
+
+本節供未參與開發的同學從零開始重建本系統（初審與複審的受評版本），並驗證主要功能「智慧書櫃掃碼存書」。第 4 節只需要一台電腦與 Node.js，不需資料庫、手機或書櫃硬體；第 5 節為選用的完整重建。
+
+### 1. 受評版本
+
+| 項目 | 初審 | 複審 |
+| --- | --- | --- |
+| 受評版本 | commit `a70b9e0`（2026-10-13） | commit `d0a9d81`（2026-11-27） |
+| 版本連結 | https://github.com/SaveMyBook/SaveMyBook/tree/a70b9e0 | https://github.com/SaveMyBook/SaveMyBook/tree/d0a9d81 |
+| 切換版本 | `git checkout a70b9e0` | `git checkout d0a9d81` |
+| 確認版本 | `git rev-parse --short HEAD` 應顯示 `a70b9e0` | 應顯示 `d0a9d81` |
+
+取得原始碼：`git clone https://github.com/SaveMyBook/SaveMyBook.git`，再 `cd SaveMyBook` 切換到要驗證的版本。本說明在受評版本之後補寫，程式碼一律以上表的 commit 為準；切換版本後若 README 內容不同，請以本頁為準操作。
+
+初審後的主要更動：書櫃韌體改為亮色螢幕畫面、自製主控板 Rev A 實測後調整 Wi-Fi 重連（連不上 20 秒即顯示 Wi-Fi 設定 QR Code），以及書櫃管理端調整。以下步驟兩個版本相同，只有預期的測試數字不同。
+
+### 2. 所需環境與工具
+
+| 項目 | 版本或條件 | 用途 | 第 4 節 | 第 5 節 |
+| --- | --- | --- | --- | --- |
+| 作業系統 | macOS 12 以上、Windows 10／11 或 Ubuntu 24.04 | 執行環境 | 需要 | 需要 |
+| Git | 任一近期版本 | 取得原始碼 | 需要 | 需要 |
+| Node.js 與 npm | 24.x（本組伺服器為 v24.14.1；自動化測試亦於 v22.16.0 實測通過） | 執行 API 與測試 | 需要 | 需要 |
+| 網路 | 可連 npm 套件庫 | `npm ci` 下載套件 | 需要 | 需要 |
+| MariaDB | 支援 Prisma 7 MariaDB 轉接器的版本 | 資料庫 | 不需要 | 需要 |
+| 瀏覽器 | Chrome、Edge 或 Safari | 模擬書櫃網頁 `/kiosk` | 不需要 | 需要 |
+| Flutter SDK | 含 Dart SDK ^3.10.7，另需 Android Studio 或 Xcode | 建置 App | 不需要 | 需要 |
+| 手機 | iOS 15.5 以上或 Android，具相機與定位 | 掃描書櫃 QR Code | 不需要 | 需要 |
+
+不需要實體書櫃：書櫃以 `/kiosk` 網頁模擬，與韌體使用相同的裝置協定。若要燒錄實體書櫃韌體，另需 PlatformIO（`espressif32 @ 7.1.3`）與 ESP32-S3 開發板，步驟見 `savemybook_firmware/README.md`。
+
+### 3. 設定方式（密碼與金鑰）
+
+- 第 4 節不需要任何設定檔：測試以假的資料庫元件取代 Prisma，並攔截所有對外連線，不會連到資料庫或外部服務。
+- 第 5 節將 `savemybook_api/.env.example` 複製為 `.env` 後填寫。必填只有 `DATABASE_URL`（例如 `mysql://<帳號>:<密碼>@127.0.0.1:3306/savemybook`）與 `JWT_SECRET`（32 字元以上，可用 `openssl rand -hex 32` 產生）；另將 `CABINET_SIMULATOR` 設為 `true` 以開放模擬書櫃。
+- 資料庫密碼、`JWT_SECRET`、AI 服務與第三方登入的金鑰只寫在本機 `.env`，`.env` 已列於 `.gitignore`，請勿提交或貼到 Issue。未設定 AI 與第三方登入金鑰時，這些功能維持關閉，不影響書櫃驗證。
+
+### 4. 主要功能驗證：智慧書櫃掃碼存書（自動化，約 1 分鐘）
+
+```bash
+cd SaveMyBook/savemybook_api
+npm ci
+node test/cabinet/run-all.js
+```
+
+預期結果：
+
+| 檢查項目 | 預期畫面 |
+| --- | --- |
+| 最後一行 | 初審 `總計 210/210 通過`；複審 `總計 214/214 通過` |
+| 書櫃作業：掃碼建立作業 | `23/23 通過`（含「距離過遠被拒」「定位為必要條件」「兩人同時兌換同一組碼：只有一人成功」） |
+| 書櫃作業：比對、開門與提交 | `31/31 通過`（含「依訂單存書：每本書各分配一扇櫃門，關門後改為已存書並通知買家」「重送 session_closed 不會重複提交」） |
+| 端對端：模擬書櫃 device-core 與使用者 API | `6/6 通過`（模擬書櫃配對後依序完成依訂單存書、取書、先行存書、取回） |
+| 端對端：simulate-cabinet-flow.js 對測試伺服器跑完劇本 | `1/1 通過` |
+
+上述測試會啟動一個只在本機的測試伺服器，扮演賣家 App 掃描模擬書櫃的 QR Code、附上書櫃旁的定位、輸入書櫃螢幕顯示的兩位數字、開門並關門，最後檢查訂單改為「已存書」並通知買家。
+
+其他檢查（選做）：
+
+| 指令 | 預期結果 |
+| --- | --- |
+| `npm test` | 最後一行 `✅ 全部測試通過（共 11 組）`（初審合計 1,563 項，複審 1,567 項） |
+| `npm run docs:check` | 初審 `實際端點 301｜已記錄 301`、複審 `實際端點 304｜已記錄 304`，並顯示 `✅ 文件與路由一致` |
+
+若任一項顯示 `❌`，請把該行與下一行的錯誤訊息記錄下來。
+
+### 5. 完整重建（選用，需本機 MariaDB 與手機）
+
+| 步驟 | 指令或操作 | 預期結果 |
+| --- | --- | --- |
+| 1 | 於 MariaDB 建立空白資料庫 `savemybook`（字元集 utf8mb4）與連線帳號 | 可用該帳號登入資料庫 |
+| 2 | 於 `savemybook_api` 依第 3 節建立 `.env` | — |
+| 3 | `npx prisma db push` | 依 `prisma/schema.prisma` 建立全部資料表，無錯誤 |
+| 4 | `mysql -u <帳號> -p savemybook < prisma/seed.sql` | 匯入服務條款、隱私權政策與常見問題 |
+| 5 | `npx prisma generate`，再執行 `npm run verify` | 各項部署檢查顯示通過 |
+| 6 | `npm start` | 終端機顯示伺服器於 3000 埠啟動 |
+| 7 | 瀏覽器開啟 `http://localhost:3000/kiosk` | 模擬書櫃顯示 8 位數配對碼 |
+| 8 | 於 App 註冊一個帳號作為管理員，以 SQL 將其角色改為管理員（`UPDATE users SET role='admin' WHERE email='<Email>';`），再執行 `node scripts/grant-admin-permissions.js <Email> --all` | 顯示「已替…開啟全部權限」與權限清單 |
+| 9 | 於 App 後台「智慧書櫃據點設定」新增書櫃（座標設為測試者所在位置），再於伺服器執行 `node scripts/cabinet-device.js pair <書櫃編號> <配對碼>` | 終端機顯示「已為「書櫃名稱」配對模擬書櫃」，網頁改顯示 QR Code |
+| 10 | App 需指向本機 API：修改 `savemybook_app/lib/services/api_service.dart` 與 `lib/utils/api_helpers.dart` 的伺服器位址後 `flutter run` | App 可登入 |
+| 11 | 以賣家帳號上架一本書、以買家帳號下單並指定此書櫃（買家錢包餘額由管理員於後台調整） | 訂單狀態為「待存書」 |
+| 12 | 賣家於書櫃附近（200 公尺內）以 App 掃描模擬書櫃的 QR Code，勾選訂單，輸入網頁顯示的兩位數字 | 網頁顯示開門畫面與櫃門編號 |
+| 13 | 於 App 按「完成」，或等待倒數結束自動關門（網頁設定開啟「模擬門磁感測器」時，可在網頁按「關門」） | App 顯示作業完成，訂單改為「已存書」，買家收到「書籍已存入書櫃」通知 |
+
+App 的 Firebase 設定（第三方登入與推播）見系統手冊表 11-2-2；不設定時仍可用電子郵件與密碼登入並完成上述流程。第 5 節的步驟 8 至 13 尚待本組於乾淨環境實測後補上畫面。
+
+### 6. 回報方式
+
+請記錄操作日期、電腦作業系統與版本、`node -v`、`git rev-parse --short HEAD` 的輸出、實際執行的步驟與結果（附終端機或網頁畫面），以及需要協助的步驟與原因。
 
 ## 自動化
 
