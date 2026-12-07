@@ -573,6 +573,6 @@ App 的 Firebase 設定（第三方登入與推播）見系統手冊表 11-2-2�
 | 3 | <img src="https://avatars.githubusercontent.com/u/96901025?v=4&s=48" width="20" height="20" alt=""> [**xuan26**](https://github.com/xuan26) | 73 | +35 | −1 | `██░░░░░░░░░░░░░░░░░░` 11.3% |
 | 4 | <img src="https://avatars.githubusercontent.com/u/96901490?v=4&s=48" width="20" height="20" alt=""> [**Shelly9457**](https://github.com/Shelly9457) | 68 | +15,453 | −230 | `██░░░░░░░░░░░░░░░░░░` 10.5% |
 
-<p align="center"><sub>資料來源：GitHub 貢獻者統計（已排除機器人帳號）・每日 00:00（UTC+8）自動更新・最後更新 2026-11-28 07:52</sub></p>
+<p align="center"><sub>資料來源：GitHub 貢獻者統計（已排除機器人帳號）・每日 00:00（UTC+8）自動更新・最後更新 2026-12-07 06:33</sub></p>
 
 <!-- STATS:END -->
