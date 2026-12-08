@@ -561,18 +561,18 @@ App 的 Firebase 設定（第三方登入與推播）見系統手冊表 11-2-2�
 
 <p align="center">
   <img alt="貢獻者 4" src="https://img.shields.io/badge/%E8%B2%A2%E7%8D%BB%E8%80%85-4-627D8D?style=flat-square">
-  <img alt="提交 646" src="https://img.shields.io/badge/%E6%8F%90%E4%BA%A4-646-627D8D?style=flat-square">
-  <img alt="新增 +1,031,112" src="https://img.shields.io/badge/%E6%96%B0%E5%A2%9E-%2B1%2C031%2C112-2E9E5B?style=flat-square">
-  <img alt="刪除 −362,769" src="https://img.shields.io/badge/%E5%88%AA%E9%99%A4-%E2%88%92362%2C769-D64545?style=flat-square">
+  <img alt="提交 647" src="https://img.shields.io/badge/%E6%8F%90%E4%BA%A4-647-627D8D?style=flat-square">
+  <img alt="新增 +1,031,205" src="https://img.shields.io/badge/%E6%96%B0%E5%A2%9E-%2B1%2C031%2C205-2E9E5B?style=flat-square">
+  <img alt="刪除 −362,770" src="https://img.shields.io/badge/%E5%88%AA%E9%99%A4-%E2%88%92362%2C770-D64545?style=flat-square">
 </p>
 
 | 排名 | 貢獻者 | 提交 | 新增行數 | 刪除行數 | 提交占比 |
 | :-: | :-- | --: | --: | --: | :-- |
-| 1 | <img src="https://avatars.githubusercontent.com/u/45906848?v=4&s=48" width="20" height="20" alt=""> [**XuKaiJun914**](https://github.com/XuKaiJun914) | 320 | +657,993 | −163,942 | `██████████░░░░░░░░░░` 49.5% |
+| 1 | <img src="https://avatars.githubusercontent.com/u/45906848?v=4&s=48" width="20" height="20" alt=""> [**XuKaiJun914**](https://github.com/XuKaiJun914) | 321 | +658,086 | −163,943 | `██████████░░░░░░░░░░` 49.6% |
 | 2 | <img src="https://avatars.githubusercontent.com/u/204811126?v=4&s=48" width="20" height="20" alt=""> [**GaryChen33**](https://github.com/GaryChen33) | 185 | +357,631 | −198,596 | `██████░░░░░░░░░░░░░░` 28.6% |
 | 3 | <img src="https://avatars.githubusercontent.com/u/96901025?v=4&s=48" width="20" height="20" alt=""> [**xuan26**](https://github.com/xuan26) | 73 | +35 | −1 | `██░░░░░░░░░░░░░░░░░░` 11.3% |
 | 4 | <img src="https://avatars.githubusercontent.com/u/96901490?v=4&s=48" width="20" height="20" alt=""> [**Shelly9457**](https://github.com/Shelly9457) | 68 | +15,453 | −230 | `██░░░░░░░░░░░░░░░░░░` 10.5% |
 
-<p align="center"><sub>資料來源：GitHub 貢獻者統計（已排除機器人帳號）・每日 00:00（UTC+8）自動更新・最後更新 2026-12-07 06:33</sub></p>
+<p align="center"><sub>資料來源：GitHub 貢獻者統計（已排除機器人帳號）・每日 00:00（UTC+8）自動更新・最後更新 2026-12-08 12:45</sub></p>
 
 <!-- STATS:END -->
